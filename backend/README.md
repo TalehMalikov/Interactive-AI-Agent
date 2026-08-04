@@ -5,7 +5,7 @@ FastAPI service behind DJ Vivian.
 ## Setup
 
 ```
-cp .env.example .env   # fill in OPENAI_API_KEY, SPOTIFY_CLIENT_ID/SECRET, HERDORA_API_KEY
+cp .env.example .env   # fill in OPENAI_API_KEY, SPOTIFY_CLIENT_ID/SECRET
 pip install -r requirements.txt
 uvicorn app:app --reload
 ```
@@ -23,8 +23,7 @@ routers/        # one module per feature area
   voice.py       # /stt, /tts
   chat.py         # /chat
   spotify.py       # /spotify/search
-  vision.py         # /camera/snapshot, /get_hedora_text, /chat_from_hedora_text
-services/         # OpenAI, Spotify, Herdora API clients
+services/         # OpenAI, Spotify API clients
 utils/             # session state, text helpers
 ```
 
@@ -37,14 +36,6 @@ utils/             # session state, text helpers
 | `POST /tts` | text → speech (mp3) |
 | `POST /chat` | chat with Vivian; can call Spotify search as a tool |
 | `GET /spotify/search` | direct Spotify search |
-| `POST /get_hedora_text` | describe an image's mood (Herdora vision) |
-| `POST /chat_from_hedora_text` | turn a mood description into a chat reply |
-| `GET /camera/snapshot` | grab a frame from the server's webcam |
-
-`/camera/snapshot` only works when the backend runs somewhere with a real
-camera attached (local dev) — it always fails on Render. The frontend
-feature that used it (auto mood check-in) is currently disabled; the
-endpoint itself is left in place for local experimentation.
 
 ## Tests
 
@@ -54,6 +45,6 @@ pytest
 ```
 
 Tests cover the pure logic (text utils, session manager, Spotify result
-parsing) and a health-check smoke test — no live OpenAI/Spotify/Herdora
-calls. `tests/conftest.py` sets dummy API keys so the app can import
-without real credentials.
+parsing) and a health-check smoke test — no live OpenAI/Spotify calls.
+`tests/conftest.py` sets dummy API keys so the app can import without
+real credentials.

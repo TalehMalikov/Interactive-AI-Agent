@@ -30,7 +30,6 @@ jobs:
         working-directory: backend
         env:
           OPENAI_API_KEY: test-key
-          HERDORA_API_KEY: test-key
           SPOTIFY_CLIENT_ID: test-id
           SPOTIFY_CLIENT_SECRET: test-secret
         run: pytest

@@ -4,8 +4,7 @@
 
 Voice-driven music-recommendation AI avatar. Talk or type, Vivian replies with
 GPT, pulls real tracks/playlists/artists/albums from Spotify, and speaks back
-via OpenAI TTS. Can also read a photo's mood (Herdora vision) and turn it into
-a music-flavored chat message.
+via OpenAI TTS.
 
 ## Flow
 
@@ -13,15 +12,15 @@ a music-flavored chat message.
 
 ## Stack
 
-FastAPI backend (OpenAI Whisper/TTS/GPT-4o-mini, Spotify Web API, Herdora
-vision) + React frontend. Deployed on Render — see `render.yaml`.
+FastAPI backend (OpenAI Whisper/TTS/GPT-4o-mini, Spotify Web API) + React
+frontend. Deployed on Render — see `render.yaml`.
 
 ## Run it
 
 **Backend:**
 ```
 cd backend
-cp .env.example .env   # fill in OPENAI_API_KEY, SPOTIFY_CLIENT_ID/SECRET, HERDORA_API_KEY
+cp .env.example .env   # fill in OPENAI_API_KEY, SPOTIFY_CLIENT_ID/SECRET
 pip install -r requirements.txt
 uvicorn app:app --reload
 ```
@@ -51,7 +50,7 @@ backend/
   app.py                # FastAPI app + router registration
   config.py              # env-based settings
   routers/                # one module per feature area
-  services/                # OpenAI, Spotify, Herdora clients
+  services/                # OpenAI, Spotify clients
   utils/                    # session state, text helpers
   tests/
 frontend/

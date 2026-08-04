@@ -1,4 +1,4 @@
-<svg viewBox="0 0 900 460" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
@@ -50,11 +50,6 @@
   <text x="680" y="335" text-anchor="middle" class="label">OpenAI TTS</text>
   <text x="680" y="352" text-anchor="middle" class="sub">text -&gt; speech (mp3)</text>
 
-  <!-- Herdora (disabled) -->
-  <rect x="380" y="380" width="380" height="60" class="ext" stroke-dasharray="5,4"/>
-  <text x="570" y="405" text-anchor="middle" class="label">Herdora vision (disabled feature)</text>
-  <text x="570" y="422" text-anchor="middle" class="sub">/camera/snapshot -&gt; /get_hedora_text -&gt; /chat_from_hedora_text</text>
-
   <!-- edges -->
   <path d="M130,225 L178,225" class="edge"/>
   <path d="M330,225 L378,225" class="edge"/>
@@ -63,6 +58,4 @@
   <path d="M540,225 L598,175" class="edge"/>
   <path d="M540,240 C570,260 570,250 598,255" class="edge"/>
   <path d="M540,255 C570,290 570,320 598,340" class="edge"/>
-
-  <path d="M460,270 L460,378" class="edge"/>
 </svg>

@@ -1,6 +1,6 @@
 """
 Smoke test: confirms the FastAPI app builds and boots without hitting any
-real external API. No live OpenAI/Spotify/Herdora calls happen here.
+real external API. No live OpenAI/Spotify calls happen here.
 """
 
 from fastapi.testclient import TestClient
