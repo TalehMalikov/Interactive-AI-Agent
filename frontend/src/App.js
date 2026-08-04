@@ -58,7 +58,15 @@ export default function App() {
   function updateNowPlaying(tracks) {
     if (tracks && tracks.length > 0) {
       setNowPlaying(tracks[0]);
+      // Avoid the ambient background video and the Spotify embed's audio
+      // playing over each other - silence ours while the card is up.
+      muteBg();
     }
+  }
+
+  function dismissNowPlaying() {
+    setNowPlaying(null);
+    if (!isRecording) unmuteBg();
   }
 
   function renderMessage(content) {
@@ -272,7 +280,7 @@ export default function App() {
           <div className="now-playing">
             <button
               className="now-playing-close"
-              onClick={() => setNowPlaying(null)}
+              onClick={dismissNowPlaying}
               aria-label="Dismiss now playing"
             >
               ×
@@ -343,7 +351,7 @@ export default function App() {
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         .app { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; min-height: 100vh; color: white; overflow-x: hidden; position: relative; }
-        .main-content { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; transition: margin-right 0.3s ease; padding: 2rem; }
+        .main-content { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 100vh; transition: margin-right 0.3s ease; padding: 2rem; padding-bottom: 8vh; }
         .main-content.chat-open { margin-right: 400px; }
 
         .talk-btn {
@@ -359,7 +367,6 @@ export default function App() {
           box-shadow: 0 8px 24px rgba(102,126,234,0.4);
           backdrop-filter: blur(6px);
           z-index: 10;
-          margin-top: 60px;
         }
 
         .now-playing {
