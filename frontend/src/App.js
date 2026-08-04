@@ -1,9 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import bacground_video from "./assets/bacground_video.mp4";
 
-
-// Set REACT_APP_API_BASE in .env.local for local dev (e.g. http://localhost:8000).
-// Falls back to the deployed backend if unset.
 const API_BASE = process.env.REACT_APP_API_BASE || "https://vivian-ai-dj-backend.onrender.com";
 const SESSION_ID = Math.random().toString(36).slice(2);
 
@@ -40,13 +37,20 @@ export default function App() {
     }
   }, []);
 
+  useEffect(() => {
+    const unlock = () => {
+      unmuteBg();
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+    window.addEventListener("pointerdown", unlock);
+    window.addEventListener("keydown", unlock);
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+    };
+  }, []);
 
-
-  // Note: an earlier "idle check-in" feature (camera snapshot -> Herdora mood
-  // analysis -> auto-generated chat message) was built and disabled. The
-  // backend endpoints it used (/camera/snapshot, /get_hedora_text,
-  // /chat_from_hedora_text) are still live for local dev / future use; see
-  // backend README.
 
   function renderMessage(content) {
     if (!content) return "";
@@ -59,7 +63,6 @@ export default function App() {
     );
   }
 
-  // ✅ FIXED: Play TTS and track audio playing state
   const playAudioBlob = async (blob) => {
     muteBg();
     setIsAudioPlaying(true); // ✅ Mark audio as playing
