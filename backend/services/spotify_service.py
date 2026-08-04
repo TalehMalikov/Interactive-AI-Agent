@@ -4,9 +4,12 @@ Handles authentication and result formatting.
 """
 
 import base64
+import logging
 import requests
 from typing import Dict, List, Optional
 from config import config
+
+logger = logging.getLogger("uvicorn.error")
 
 class SpotifyService:
     """Service for interacting with Spotify API"""
@@ -34,6 +37,10 @@ class SpotifyService:
         data = {"grant_type": "client_credentials"}
         
         response = requests.post(self.token_url, headers=headers, data=data)
+        if not response.ok:
+            logger.error(
+                f"Spotify token request failed ({response.status_code}): {response.text}"
+            )
         response.raise_for_status()
         return response.json()["access_token"]
     
@@ -62,6 +69,11 @@ class SpotifyService:
         params = {"q": query, "type": search_type, "limit": limit}
         
         response = requests.get(self.search_url, headers=headers, params=params)
+        if not response.ok:
+            logger.error(
+                f"Spotify search failed ({response.status_code}) for "
+                f"query={query!r} type={search_type!r}: {response.text}"
+            )
         response.raise_for_status()
         return response.json()
     
