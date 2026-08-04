@@ -17,9 +17,6 @@ class Config:
     if not OPENAI_API_KEY:
         raise RuntimeError("OPENAI_API_KEY is missing from environment variables")
     
-    # ElevenLabs Configuration (optional)
-    ELEVEN_API_KEY = os.getenv("ELEVEN_API_KEY")
-    
     # Spotify Configuration
     SPOTIFY_CLIENT_ID = os.getenv("SPOTIFY_CLIENT_ID")
     SPOTIFY_CLIENT_SECRET = os.getenv("SPOTIFY_CLIENT_SECRET")
