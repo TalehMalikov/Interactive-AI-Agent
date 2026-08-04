@@ -27,11 +27,23 @@ export default function App() {
   // Most recent Spotify result from /chat, shown as a "Now Playing" card
   // with Spotify's own embedded player. null when nothing's been found yet.
   const [nowPlaying, setNowPlaying] = useState(null);
+  // handleAvatarClick/handleSendMessage are async and close over whatever
+  // `nowPlaying` was at click time, so a same-flow setNowPlaying() call
+  // (song found -> TTS finishes) wouldn't be visible to their later
+  // maybeUnmuteBg() checks via the state variable alone. Mirror it into a
+  // ref that's always current, and read the ref for those checks instead.
+  const nowPlayingRef = useRef(null);
+  useEffect(() => { nowPlayingRef.current = nowPlaying; }, [nowPlaying]);
 
   // --- Background video: mute/unmute only (never pause) ---
   const bgVideoRef = useRef(null);
   const muteBg = () => { const v = bgVideoRef.current; if (v) v.muted = true; };
   const unmuteBg = () => { const v = bgVideoRef.current; if (v) { v.muted = false; v.play().catch(() => {}); } };
+  // Only restore ambient sound if we're not recording AND the Now Playing
+  // card isn't up - otherwise the background video and Spotify's own embed
+  // audio end up playing over each other. Every "TTS/recording finished"
+  // call site should go through this instead of calling unmuteBg() directly.
+  const maybeUnmuteBg = () => { if (!isRecording && !nowPlayingRef.current) unmuteBg(); };
 
   // Set lower default volume on first render
   useEffect(() => {
@@ -93,12 +105,12 @@ export default function App() {
     audio.onended = () => {
       setCurrentAudio(null);
       setIsAudioPlaying(false); // ✅ Clear playing state
-      if (!isRecording) unmuteBg();
+      maybeUnmuteBg();
     };
 
     audio.onerror = () => {
       setIsAudioPlaying(false); // ✅ Clear on error
-      if (!isRecording) unmuteBg();
+      maybeUnmuteBg();
     };
 
     try {
@@ -106,7 +118,7 @@ export default function App() {
     } catch (err) {
       console.error("Audio play error:", err);
       setIsAudioPlaying(false); // ✅ Clear if play fails
-      if (!isRecording) unmuteBg();
+      maybeUnmuteBg();
     }
     setCurrentAudio(audio);
   };
@@ -176,15 +188,15 @@ export default function App() {
               await playAudioBlob(audioBlob2);
             } else {
               console.error("TTS error:", await ttsRes.text());
-              if (!isRecording) unmuteBg();
+              maybeUnmuteBg();
             }
           } else {
-            if (!isRecording) unmuteBg();
+            maybeUnmuteBg();
           }
         } catch (err) {
           console.error("Voice flow error:", err);
           setError(err?.message || "Something went wrong in voice flow.");
-          if (!isRecording) unmuteBg();
+          maybeUnmuteBg();
         } finally {
           setIsBusy(false);
         }
@@ -196,7 +208,7 @@ export default function App() {
     } catch (err) {
       console.error("Recording error:", err);
       setError(err?.message || "Could not access microphone.");
-      unmuteBg();
+      maybeUnmuteBg();
     }
   };
 
@@ -236,15 +248,15 @@ export default function App() {
           await playAudioBlob(audioBlob);
         } else {
           console.error("TTS error:", await ttsRes.text());
-          if (!isRecording) unmuteBg();
+          maybeUnmuteBg();
         }
       } else {
-        if (!isRecording) unmuteBg();
+        maybeUnmuteBg();
       }
     } catch (err) {
       console.error("Chat error:", err);
       setError(err?.message || "Chat failed.");
-      if (!isRecording) unmuteBg();
+      maybeUnmuteBg();
     } finally {
       setIsBusy(false);
     }
@@ -351,7 +363,7 @@ export default function App() {
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         .app { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; min-height: 100vh; color: white; overflow-x: hidden; position: relative; }
-        .main-content { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 100vh; transition: margin-right 0.3s ease; padding: 2rem; padding-bottom: 8vh; }
+        .main-content { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 100vh; transition: margin-right 0.3s ease; padding: 2rem; padding-bottom: 2vh; }
         .main-content.chat-open { margin-right: 400px; }
 
         .talk-btn {
@@ -381,12 +393,13 @@ export default function App() {
         }
         .now-playing iframe { display: block; border-radius: 16px; }
         .now-playing-close {
-          position: absolute; top: -10px; right: -10px; z-index: 2;
+          position: absolute; top: 8px; left: 8px; z-index: 2;
           width: 26px; height: 26px; border-radius: 50%;
-          background: rgba(26, 26, 46, 0.95); color: #fff;
-          border: 1px solid rgba(255,255,255,0.2);
+          background: rgba(0, 0, 0, 0.75); color: #fff;
+          border: 1px solid rgba(255,255,255,0.3);
           cursor: pointer; font-size: 16px; line-height: 1;
           display: flex; align-items: center; justify-content: center;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.5);
         }
         .talk-btn:hover,
         .talk-btn:focus {
