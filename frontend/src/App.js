@@ -24,6 +24,9 @@ export default function App() {
   // that keep mute/unmute state consistent - kept as a setter-only ref.
   const [, setIsAudioPlaying] = useState(false);
   const [error, setError] = useState("");
+  // Most recent Spotify result from /chat, shown as a "Now Playing" card
+  // with Spotify's own embedded player. null when nothing's been found yet.
+  const [nowPlaying, setNowPlaying] = useState(null);
 
   // --- Background video: mute/unmute only (never pause) ---
   const bgVideoRef = useRef(null);
@@ -51,6 +54,12 @@ export default function App() {
     };
   }, []);
 
+
+  function updateNowPlaying(tracks) {
+    if (tracks && tracks.length > 0) {
+      setNowPlaying(tracks[0]);
+    }
+  }
 
   function renderMessage(content) {
     if (!content) return "";
@@ -145,6 +154,7 @@ export default function App() {
           const aiText = chatJson.reply || "Sorry, I couldn't generate a reply.";
           const aiMsg = { id: Date.now() + 1, role: "assistant", content: aiText, timestamp: new Date() };
           setMessages((prev) => [...prev, aiMsg]);
+          updateNowPlaying(chatJson.tracks);
 
           // TTS
           if (aiText) {
@@ -205,6 +215,7 @@ export default function App() {
       const aiText = data.reply || "Sorry, I couldn't generate a reply.";
       const aiMsg = { id: Date.now() + 1, role: "assistant", content: aiText, timestamp: new Date() };
       setMessages((prev) => [...prev, aiMsg]);
+      updateNowPlaying(data.tracks);
 
       if (aiText) {
         const ttsRes = await fetch(`${API_BASE}/tts`, {
@@ -257,6 +268,27 @@ export default function App() {
       </video>
 
       <div className={`main-content ${isChatOpen ? "chat-open" : ""}`}>
+        {nowPlaying && (
+          <div className="now-playing">
+            <button
+              className="now-playing-close"
+              onClick={() => setNowPlaying(null)}
+              aria-label="Dismiss now playing"
+            >
+              ×
+            </button>
+            <iframe
+              title="Spotify player"
+              src={`https://open.spotify.com/embed/${nowPlaying.type}/${nowPlaying.id}`}
+              width="100%"
+              height="152"
+              frameBorder="0"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+            />
+          </div>
+        )}
+
         <button
           className={`talk-btn ${isRecording ? "recording" : ""}`}
           onClick={handleAvatarClick}
@@ -327,7 +359,27 @@ export default function App() {
           box-shadow: 0 8px 24px rgba(102,126,234,0.4);
           backdrop-filter: blur(6px);
           z-index: 10;
-          margin-top: 300px;
+          margin-top: 60px;
+        }
+
+        .now-playing {
+          position: relative;
+          width: 320px;
+          max-width: 90vw;
+          margin-bottom: 20px;
+          border-radius: 16px;
+          overflow: hidden;
+          box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+          animation: slideIn 0.3s ease;
+        }
+        .now-playing iframe { display: block; border-radius: 16px; }
+        .now-playing-close {
+          position: absolute; top: -10px; right: -10px; z-index: 2;
+          width: 26px; height: 26px; border-radius: 50%;
+          background: rgba(26, 26, 46, 0.95); color: #fff;
+          border: 1px solid rgba(255,255,255,0.2);
+          cursor: pointer; font-size: 16px; line-height: 1;
+          display: flex; align-items: center; justify-content: center;
         }
         .talk-btn:hover,
         .talk-btn:focus {

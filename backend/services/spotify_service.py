@@ -80,24 +80,35 @@ class SpotifyService:
     def format_results(self, raw_response: Dict) -> List[Dict[str, str]]:
         """
         Format raw Spotify API response into a clean list of results.
-        
+
+        Includes 'id' and 'type' on each result so the frontend can embed
+        Spotify's official player widget (open.spotify.com/embed/{type}/{id})
+        instead of just linking out.
+
         Args:
             raw_response: Raw response from Spotify API
-            
+
         Returns:
-            List of dicts with 'name', 'artist', and 'url' keys
-            
+            List of dicts with 'name', 'artist', 'url', 'id', 'type', and
+            'image' keys
+
         Example:
             [
                 {
                     "name": "Song Name",
                     "artist": "Artist Name",
-                    "url": "https://open.spotify.com/track/..."
+                    "url": "https://open.spotify.com/track/...",
+                    "id": "abc123",
+                    "type": "track",
+                    "image": "https://i.scdn.co/image/..."
                 }
             ]
         """
         results = []
-        
+
+        def first_image(images) -> Optional[str]:
+            return images[0]["url"] if images else None
+
         # Handle track results
         if "tracks" in raw_response:
             for track in raw_response["tracks"]["items"][:3]:
@@ -106,9 +117,12 @@ class SpotifyService:
                     results.append({
                         "name": track["name"],
                         "artist": track["artists"][0]["name"],
-                        "url": url
+                        "url": url,
+                        "id": track["id"],
+                        "type": "track",
+                        "image": first_image(track.get("album", {}).get("images", []))
                     })
-        
+
         # Handle playlist results
         elif "playlists" in raw_response:
             for playlist in raw_response["playlists"]["items"][:3]:
@@ -119,9 +133,12 @@ class SpotifyService:
                     results.append({
                         "name": playlist.get("name", "Unknown Playlist"),
                         "artist": "Playlist",
-                        "url": url
+                        "url": url,
+                        "id": playlist["id"],
+                        "type": "playlist",
+                        "image": first_image(playlist.get("images", []))
                     })
-        
+
         # Handle artist results
         elif "artists" in raw_response:
             for artist in raw_response["artists"]["items"][:3]:
@@ -130,9 +147,12 @@ class SpotifyService:
                     results.append({
                         "name": artist["name"],
                         "artist": "Artist",
-                        "url": url
+                        "url": url,
+                        "id": artist["id"],
+                        "type": "artist",
+                        "image": first_image(artist.get("images", []))
                     })
-        
+
         # Handle album results
         elif "albums" in raw_response:
             for album in raw_response["albums"]["items"][:3]:
@@ -141,9 +161,12 @@ class SpotifyService:
                     results.append({
                         "name": album["name"],
                         "artist": album["artists"][0]["name"],
-                        "url": url
+                        "url": url,
+                        "id": album["id"],
+                        "type": "album",
+                        "image": first_image(album.get("images", []))
                     })
-        
+
         return results
 
 # Create a singleton instance

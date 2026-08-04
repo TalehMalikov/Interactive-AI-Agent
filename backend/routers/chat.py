@@ -64,6 +64,11 @@ async def chat(
         choice = response.choices[0]
         message = choice.message
 
+        # Track the most recent Spotify results so the frontend can render
+        # a "Now Playing" card (with a real embed) instead of just parsing
+        # the reply text for a link.
+        spotify_results = []
+
         # Handle tool calls (Spotify search)
         if message.tool_calls:
             # Add assistant's tool request to session
@@ -86,6 +91,7 @@ async def chat(
                         # Search Spotify
                         raw_results = spotify_service.search(query, search_type)
                         formatted_results = spotify_service.format_results(raw_results)
+                        spotify_results = formatted_results
 
                         # Add tool response to session
                         session_manager.add_tool_message(
@@ -119,7 +125,7 @@ async def chat(
         # Save assistant's reply
         session_manager.add_message(session_id, "assistant", reply)
 
-        return {"reply": reply}
+        return {"reply": reply, "tracks": spotify_results}
 
     except Exception as e:
         logger.exception("Chat error")
