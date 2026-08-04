@@ -1,6 +1,6 @@
 # DJ Vivian
 
-[![CI](https://github.com/TalehMalikov/Interactive-AI-Agent/actions/workflows/ci.yml/badge.svg)](https://github.com/TalehMalikov/Interactive-AI-Agent/actions/workflows/ci.yml)
+[![CI](https://github.com/TalehMalikov/vivian-ai-dj/actions/workflows/ci.yml/badge.svg)](https://github.com/TalehMalikov/vivian-ai-dj/actions/workflows/ci.yml)
 
 Voice-driven music-recommendation AI avatar. Talk or type, Vivian replies with
 GPT, pulls real tracks/playlists/artists/albums from Spotify, and speaks back
