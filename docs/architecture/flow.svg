@@ -1,0 +1,68 @@
+<svg viewBox="0 0 900 460" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <style>
+    .box { fill: #f6f6f9; stroke: #555; stroke-width: 1.5; rx: 8; }
+    .ext { fill: #eef4ff; stroke: #3b5bdb; stroke-width: 1.5; rx: 8; }
+    .label { font-size: 13px; fill: #222; }
+    .sub { font-size: 11px; fill: #555; }
+    .edge { stroke: #555; stroke-width: 1.5; fill: none; marker-end: url(#arrow); }
+  </style>
+
+  <!-- User -->
+  <rect x="20" y="200" width="110" height="60" class="box"/>
+  <text x="75" y="225" text-anchor="middle" class="label">User</text>
+  <text x="75" y="242" text-anchor="middle" class="sub">mic or typed text</text>
+
+  <!-- Frontend -->
+  <rect x="180" y="190" width="150" height="80" class="box"/>
+  <text x="255" y="220" text-anchor="middle" class="label">React frontend</text>
+  <text x="255" y="238" text-anchor="middle" class="sub">talk button +</text>
+  <text x="255" y="252" text-anchor="middle" class="sub">chat sidebar</text>
+
+  <!-- Backend -->
+  <rect x="380" y="190" width="160" height="80" class="box"/>
+  <text x="460" y="220" text-anchor="middle" class="label">FastAPI backend</text>
+  <text x="460" y="238" text-anchor="middle" class="sub">/stt /chat /tts</text>
+  <text x="460" y="252" text-anchor="middle" class="sub">/spotify/search</text>
+
+  <!-- OpenAI Whisper -->
+  <rect x="600" y="40" width="160" height="60" class="ext"/>
+  <text x="680" y="65" text-anchor="middle" class="label">OpenAI Whisper</text>
+  <text x="680" y="82" text-anchor="middle" class="sub">speech -&gt; text</text>
+
+  <!-- OpenAI GPT -->
+  <rect x="600" y="130" width="160" height="60" class="ext"/>
+  <text x="680" y="155" text-anchor="middle" class="label">OpenAI GPT-4o-mini</text>
+  <text x="680" y="172" text-anchor="middle" class="sub">chat + tool calls</text>
+
+  <!-- Spotify -->
+  <rect x="600" y="220" width="160" height="60" class="ext"/>
+  <text x="680" y="245" text-anchor="middle" class="label">Spotify Web API</text>
+  <text x="680" y="262" text-anchor="middle" class="sub">track/artist search</text>
+
+  <!-- OpenAI TTS -->
+  <rect x="600" y="310" width="160" height="60" class="ext"/>
+  <text x="680" y="335" text-anchor="middle" class="label">OpenAI TTS</text>
+  <text x="680" y="352" text-anchor="middle" class="sub">text -&gt; speech (mp3)</text>
+
+  <!-- Herdora (disabled) -->
+  <rect x="380" y="380" width="380" height="60" class="ext" stroke-dasharray="5,4"/>
+  <text x="570" y="405" text-anchor="middle" class="label">Herdora vision (disabled feature)</text>
+  <text x="570" y="422" text-anchor="middle" class="sub">/camera/snapshot -&gt; /get_hedora_text -&gt; /chat_from_hedora_text</text>
+
+  <!-- edges -->
+  <path d="M130,225 L178,225" class="edge"/>
+  <path d="M330,225 L378,225" class="edge"/>
+
+  <path d="M540,215 C570,190 570,110 598,80" class="edge"/>
+  <path d="M540,225 L598,175" class="edge"/>
+  <path d="M540,240 C570,260 570,250 598,255" class="edge"/>
+  <path d="M540,255 C570,290 570,320 598,340" class="edge"/>
+
+  <path d="M460,270 L460,378" class="edge"/>
+</svg>

@@ -23,20 +23,10 @@ export default function App() {
   const [mediaRecorder, setMediaRecorder] = useState(null);
   const [currentAudio, setCurrentAudio] = useState(null);
   const [isBusy, setIsBusy] = useState(false);
-  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+  // Value isn't read anywhere (only the setter is), but drives re-renders
+  // that keep mute/unmute state consistent - kept as a setter-only ref.
+  const [, setIsAudioPlaying] = useState(false);
   const [error, setError] = useState("");
-
-  function addMessage(role, content) {
-    setMessages(prev => [
-      ...prev,
-      {
-        id: Date.now() + Math.random(),
-        role,
-        content,
-        timestamp: new Date(),
-      },
-    ]);
-  }
 
   // --- Background video: mute/unmute only (never pause) ---
   const bgVideoRef = useRef(null);
@@ -61,7 +51,7 @@ export default function App() {
   function renderMessage(content) {
     if (!content) return "";
     return content.replace(
-      /\(https:\/\/open\.spotify\.com[^\)]+\)/g,
+      /\(https:\/\/open\.spotify\.com[^)]+\)/g,
       (match) => {
         const url = match.slice(1, -1);
         return ` (<a href="${url}" target="_blank" rel="noopener noreferrer">open in Spotify</a>)`;

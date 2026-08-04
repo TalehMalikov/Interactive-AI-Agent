@@ -7,6 +7,10 @@ GPT, pulls real tracks/playlists/artists/albums from Spotify, and speaks back
 via OpenAI TTS. Can also read a photo's mood (Herdora vision) and turn it into
 a music-flavored chat message.
 
+## Flow
+
+![Flow diagram](docs/architecture/flow.svg)
+
 ## Stack
 
 FastAPI backend (OpenAI Whisper/TTS/GPT-4o-mini, Spotify Web API, Herdora
@@ -44,12 +48,16 @@ Both run automatically on every push via GitHub Actions.
 
 ```
 backend/
-  app.py               # FastAPI routes
-  config.py             # env-based settings
-  services/             # OpenAI, Spotify, Herdora clients
-  utils/                 # session state, text helpers
+  app.py                # FastAPI app + router registration
+  config.py              # env-based settings
+  routers/                # one module per feature area
+  services/                # OpenAI, Spotify, Herdora clients
+  utils/                    # session state, text helpers
   tests/
 frontend/
-  src/App.js             # single-page UI
-render.yaml              # Render deploy config
+  src/App.js              # single-page UI
+render.yaml                # Render deploy config
 ```
+
+See `backend/README.md` for the full endpoint list and `ROADMAP.md` for
+what's planned next.

@@ -14,6 +14,20 @@ Imports inside the app (`from config import config`, etc.) are relative to
 this directory, so run uvicorn with `backend/` as the working directory —
 or from elsewhere with `--app-dir backend` (that's what `render.yaml` does).
 
+## Structure
+
+```
+app.py         # FastAPI app, CORS, router registration only
+routers/        # one module per feature area
+  health.py
+  voice.py       # /stt, /tts
+  chat.py         # /chat
+  spotify.py       # /spotify/search
+  vision.py         # /camera/snapshot, /get_hedora_text, /chat_from_hedora_text
+services/         # OpenAI, Spotify, Herdora API clients
+utils/             # session state, text helpers
+```
+
 ## Endpoints
 
 | Endpoint | Purpose |
