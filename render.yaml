@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: interactive-ai-backend
+    name: vivian-ai-dj-backend
     env: python
     plan: free
     buildCommand: pip install -r backend/requirements.txt
@@ -10,8 +10,8 @@ services:
         value: 3.11
 
   - type: web
-    name: interactive-ai-frontend
-    env: node
+    name: vivian-ai-dj-frontend
+    runtime: static
     plan: free
     rootDir: frontend
     buildCommand: npm install && npm run build
@@ -19,3 +19,7 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 18
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
