@@ -2,9 +2,9 @@ import React, { useState, useRef, useEffect } from "react";
 import bacground_video from "./assets/bacground_video.mp4";
 
 
-// Set REACT_APP_API_BASE in .env for local dev (e.g. http://localhost:8000).
+// Set REACT_APP_API_BASE in .env.local for local dev (e.g. http://localhost:8000).
 // Falls back to the deployed backend if unset.
-const API_BASE = process.env.REACT_APP_API_BASE || "https://dj-vivian.onrender.com";
+const API_BASE = process.env.REACT_APP_API_BASE || "https://vivian-ai-dj-backend.onrender.com";
 const SESSION_ID = Math.random().toString(36).slice(2);
 
 
@@ -245,7 +245,7 @@ export default function App() {
         ref={bgVideoRef}
         autoPlay
         loop
-        muted={false}
+        muted
         playsInline
         className="background-video"
       >
